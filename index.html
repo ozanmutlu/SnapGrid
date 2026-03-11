@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapGrid — Block Puzzle Game</title>
+  <meta name="description" content="Place colorful blocks on a 9x9 grid. Clear rows and columns. Chain combos for massive scores. Free on iOS and Android.">
+  <meta name="theme-color" content="#FAF6EE">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="SnapGrid — Block Puzzle Game">
+  <meta property="og:description" content="The block puzzle that keeps you coming back. Free on iOS and Android.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon: mini grid -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23EDE5D5'/%3E%3Crect x='3' y='3' width='8' height='8' rx='2' fill='%23FA9E38'/%3E%3Crect x='12' y='3' width='8' height='8' rx='2' fill='%2359B8F2'/%3E%3Crect x='3' y='12' width='8' height='8' rx='2' fill='%23946BEB'/%3E%3Crect x='12' y='12' width='8' height='8' rx='2' fill='%23FA5959'/%3E%3Crect x='21' y='12' width='8' height='8' rx='2' fill='%2359E08C'/%3E%3Crect x='12' y='21' width='8' height='8' rx='2' fill='%23FCD940'/%3E%3Crect x='21' y='21' width='8' height='8' rx='2' fill='%23EB59C7'/%3E%3C/svg%3E">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating background shapes -->
+  <div class="bg-shapes" id="bgShapes" aria-hidden="true"></div>
+
+  <!-- ═══ Navigation ═══ -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo">Snap<span>Grid</span></a>
+      <a href="#download" class="nav-cta">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Download
+      </a>
+    </div>
+  </nav>
+
+  <!-- ═══ Hero ═══ -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01z"/></svg>
+          Free on iOS &amp; Android
+        </div>
+        <h1><span class="gradient-text">SnapGrid</span></h1>
+        <p class="hero-sub">The block puzzle that keeps you coming back. Place pieces, clear lines, chain combos, and chase the perfect score.</p>
+        <div class="store-buttons">
+          <!-- App Store -->
+          <a href="https://apps.apple.com/us/app/snapgrid-block-puzzle/id6760117882" class="store-btn" aria-label="Download on the App Store" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            <span class="store-btn-text">
+              <span class="store-btn-label">Download on the</span>
+              <span class="store-btn-name">App Store</span>
+            </span>
+          </a>
+          <!-- Google Play -->
+          <a href="#" class="store-btn" aria-label="Get it on Google Play">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 1.12a1.007 1.007 0 0 0-.18.57v20.62c0 .22.07.42.18.57l.3-.3L14.04 12 3.48 1.42l-.3-.3z"/><path d="M17.55 15.52l-3.51-3.52 3.51-3.52 3.96 2.29c1.13.65 1.13 1.72 0 2.38l-3.96 2.37z"/><path d="M14.04 12L3.48 22.58c.35.37.92.4 1.58.02l12.49-7.22-3.51-3.38z"/><path d="M17.55 8.48L5.06 1.26c-.66-.38-1.23-.35-1.58.02L14.04 12l3.51-3.52z"/></svg>
+            <span class="store-btn-text">
+              <span class="store-btn-label">Get it on</span>
+              <span class="store-btn-name">Google Play</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-grid-wrapper">
+        <div class="grid-scene">
+          <div class="grid-board" id="gridBoard"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Features ═══ -->
+  <section class="section features" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Simple to learn. Impossible to put down.</h2>
+        <p>Pick up a block. Place it on the grid. Watch satisfying lines clear. Repeat endlessly.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Drag & Drop -->
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon feature-icon--drag">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v6"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+          </div>
+          <h3>Drag &amp; Drop</h3>
+          <p>Intuitive touch controls. Grab a block, drag it onto the 9x9 grid. No complicated rules &mdash; just pure puzzle satisfaction.</p>
+        </div>
+
+        <!-- Chain Combos -->
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon feature-icon--combo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3>Chain Combos</h3>
+          <p>Clear lines on consecutive turns to build combos. Watch your multiplier climb as you chain together perfect placements.</p>
+        </div>
+
+        <!-- Progressive Difficulty -->
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon feature-icon--scale">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Progressive Challenge</h3>
+          <p>The game adapts to your skill. Start with simple shapes, then face increasingly complex pieces as your score grows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Game Modes ═══ -->
+  <section class="section" id="modes">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Two ways to play</h2>
+        <p>Whether you want a quick session or a week-long challenge, SnapGrid has you covered.</p>
+      </div>
+
+      <div class="modes-grid">
+        <!-- Classic -->
+        <div class="mode-card mode-card--classic reveal reveal-delay-1">
+          <div class="mode-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+            Classic Mode
+          </div>
+          <h3>Endless &amp; Addictive</h3>
+          <p>No time limit. No move limit. Place blocks, clear lines, and chase your all-time high score. Simple rules, infinite depth. How far can you go?</p>
+          <div class="mode-visual" aria-hidden="true">&infin;</div>
+        </div>
+
+        <!-- Weekly Challenge -->
+        <div class="mode-card mode-card--weekly reveal reveal-delay-2">
+          <div class="mode-badge">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+            Weekly Challenge
+          </div>
+          <h3>100 Fresh Levels</h3>
+          <p>Every Monday, a brand-new set of 100 puzzle levels drops. Easy warm-ups, tricky mid-tiers, and brain-bending hard puzzles. Can you complete them all?</p>
+          <div class="mode-visual" aria-hidden="true">100</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ How It Works ═══ -->
+  <section class="section how-it-works" id="how">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Three steps to puzzle mastery</h2>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-item reveal reveal-delay-1">
+          <div class="step-number">1</div>
+          <h3>Place</h3>
+          <p>Drag colorful blocks from the tray onto the 9x9 grid. Find the perfect spot for each piece.</p>
+        </div>
+        <div class="step-item reveal reveal-delay-2">
+          <div class="step-number">2</div>
+          <h3>Clear</h3>
+          <p>Fill a complete row or column and watch it shatter. Clear multiple lines at once for bonus points.</p>
+        </div>
+        <div class="step-item reveal reveal-delay-3">
+          <div class="step-number">3</div>
+          <h3>Combo</h3>
+          <p>Chain consecutive clears to build massive combo multipliers. Perfect clears earn 500 bonus points.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Download CTA ═══ -->
+  <section class="section cta-section" id="download">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Ready to play?</h2>
+        <p>Download SnapGrid for free and start your puzzle adventure today.</p>
+      </div>
+      <div class="store-buttons reveal reveal-delay-1" style="justify-content:center;">
+        <a href="https://apps.apple.com/us/app/snapgrid-block-puzzle/id6760117882" class="store-btn" aria-label="Download on the App Store" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+          <span class="store-btn-text">
+            <span class="store-btn-label">Download on the</span>
+            <span class="store-btn-name">App Store</span>
+          </span>
+        </a>
+        <a href="#" class="store-btn" aria-label="Get it on Google Play">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.18 1.12a1.007 1.007 0 0 0-.18.57v20.62c0 .22.07.42.18.57l.3-.3L14.04 12 3.48 1.42l-.3-.3z"/><path d="M17.55 15.52l-3.51-3.52 3.51-3.52 3.96 2.29c1.13.65 1.13 1.72 0 2.38l-3.96 2.37z"/><path d="M14.04 12L3.48 22.58c.35.37.92.4 1.58.02l12.49-7.22-3.51-3.38z"/><path d="M17.55 8.48L5.06 1.26c-.66-.38-1.23-.35-1.58.02L14.04 12l3.51-3.52z"/></svg>
+          <span class="store-btn-text">
+            <span class="store-btn-label">Get it on</span>
+            <span class="store-btn-name">Google Play</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ Footer ═══ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <span class="footer-logo">SnapGrid</span>
+        <div class="footer-links">
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="mailto:ozanmutluu@gmail.com">Contact</a>
+        </div>
+        <p class="footer-copy">&copy; 2025 Ozan Mutlu. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
